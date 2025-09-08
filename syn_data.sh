@@ -1,27 +1,28 @@
 #!/bin/bash
 
-infra_path=/home/yuchen/ai_infra/infra_dl_training_sdk
+# Get the absolute path to infra root (two levels up from this script)
+infra_path="/home/yuchen/ai_infra/infra_audio_train_sdk"
+echo "infra_path: ${infra_path}"
+
 library_path=${infra_path}/libs
-data_gen_path=${infra_path}/data/data_gen_tts
-syn_data_path=${data_gen_path}/syn_outputs
-kw_list_path=${data_gen_path}/kw_lists/Zbit_Lock8_add.txt
+configs_path=${infra_path}/configs
+data_path=${infra_path}/data
+models_path=${infra_path}/models
+experiments_path=${infra_path}/tests/experiments
+kw_list_path=${configs_path}/keyword_lists/Zbit_Lock8_add.txt  ## Parameter
+syn_data_path=${data_path}/generated/synthetic_audio
+ref_manifest=${data_path}/generated/references/speaker_manifests/Emilia_CHN_merged_5_7k_spkr_dict.json
 
+mkdir -p $(dirname ${kw_list_path})
 mkdir -p ${syn_data_path}
-mkdir -p ${data_gen_path}/kw_lists
 
-output_name=Zbit_Lock8_Index_CHNref
-num_speaker=5
-num_samples=1
+output_name=Zbit_Lock8_Index_CHNref ## Parameter
+num_speaker=5 ## Parameter
+num_samples=1 ## Parameter
 
 CUDA_device=4 #start index for GPU
 num_processes=4 #will use start till start - 1 GPU
 
-# ref_manifest='/local8TB/data/audio/TTS_audios/TTS_ref_ENG/ENG_train_spkrs_2_3k_filt.json'
-# ref_manifest='/nfs/ssd18_RO/projects/boltzmann/TTS_ref_CHN/spkr_dict_Firered_pred.json'
-ref_manifest='/nfs/ssd18_RO/data/manifests/Emilia_CHN_merged_5_7k_spkr_dict.json'
-# ref_manifest='/nfs/ssd18_RO/data/manifests/Emilia_ENG_merged_5_8k_spkr_dict.json'
-# ref_manifest='/local8TB/data/audio/TTS_audios/TTS_ref_JAP/jsut_10refs.json'
-# ref_manifest='/local8TB/data/audio/TTS_audios/TTS_ref_KR/KR_train_spkrs_2k_5aud_textlbl.json'
 resample_script_path=${library_path}/Aizip-Audiotest/scripts/resample.py
 trim_script_path=${library_path}/Aizip-Audiotest/scripts/trim_silence.py
 
