@@ -701,11 +701,23 @@ if __name__ == "__main__":
                 f.write('\n')
 
     def read_manifest(fn):
-        ls = read_lines(fn)
-        dd_list = []
-        for ln in ls:
-            dd_list.append(json.loads(ln))
-        return dd_list
+        with open(fn, 'r', encoding='utf-8') as f:
+            content = f.read().strip()
+
+        # Try to parse as single JSON object first (formatted JSON)
+        try:
+            data = json.loads(content)
+            # If it's a single JSON object, return it as a list
+            return [data]
+        except json.JSONDecodeError:
+            # Fall back to JSONL format (line-by-line JSON)
+            ls = read_lines(fn)
+            dd_list = []
+            for ln in ls:
+                ln = ln.strip()
+                if ln:  # Skip empty lines
+                    dd_list.append(json.loads(ln))
+            return dd_list
     
     parser = argparse.ArgumentParser(description='LauraTTS synthesize audios')
 
