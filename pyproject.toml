@@ -1,3 +1,14 @@
+[project]
+name = "Aizip-index-tts"
+version = "0.1.0"
+description = "Aizip downstream for index-tts with infer_multi.py and syn_data.sh"
+authors = [
+    { name = "ycx-aizip", email = "yuchen@aizip.ai" }
+]
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+
 [build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
